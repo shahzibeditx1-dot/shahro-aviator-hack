@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className+=' js'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shahro Aviator Hack – Official APK Download (v2.0)</title>
 <meta name="description" content="Shahro Aviator Hack – official Android app. Live signal overlay, Urdu voice guide, secure & fast. Download the latest APK v2.0.">
@@ -23,10 +24,10 @@ body{font-family:Rajdhani,system-ui,sans-serif;color:var(--ink);background:var(-
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 #rain{position:fixed;inset:0;z-index:0;opacity:.32;pointer-events:none}
-.glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px)}
-.g1{width:620px;height:620px;left:-180px;top:-160px;background:rgba(255,20,50,.32)}
-.g2{width:560px;height:560px;right:-200px;top:30%;background:rgba(255,160,0,.18)}
-.g3{width:700px;height:500px;left:20%;bottom:-260px;background:rgba(190,0,30,.28)}
+.glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%}
+.g1{width:900px;height:900px;left:-380px;top:-360px;background:radial-gradient(circle,rgba(255,20,50,.34),transparent 65%)}
+.g2{width:800px;height:800px;right:-380px;top:22%;background:radial-gradient(circle,rgba(255,160,0,.18),transparent 65%)}
+.g3{width:1000px;height:760px;left:10%;bottom:-420px;background:radial-gradient(ellipse,rgba(190,0,30,.3),transparent 65%)}
 .scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
 main,header,footer{position:relative;z-index:2}
 .wrap{width:min(1180px,92vw);margin:0 auto}
@@ -201,8 +202,8 @@ footer .warn{display:inline-block;margin-bottom:14px;padding:6px 14px;border-rad
 .mbox ol{padding-left:22px;color:var(--mut);font-weight:600;font-size:16px;line-height:1.7}
 .mbox ol b{color:var(--ink)}
 .mbox button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:14px;font:800 15px Orbitron,sans-serif;letter-spacing:.08em;cursor:pointer;color:#1a0800;background:linear-gradient(180deg,#ffe07a,var(--gold2))}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,1,.3,1)}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -330,7 +331,8 @@ footer .warn{display:inline-block;margin-bottom:14px;padding:6px 14px;border-rad
 /* matrix code rain (red/gold) */
 (function(){const c=document.getElementById('rain'),x=c.getContext('2d');let w,h,cols,drops,fs=16;const ch='01<>/{}#$AVIATORHACK10'.split('');
 function rs(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.ceil(w/fs);drops=Array.from({length:cols},()=>Math.random()*-h/fs)}rs();addEventListener('resize',rs);
-let last=0;function d(t){requestAnimationFrame(d);if(t-last<55||document.hidden)return;last=t;x.fillStyle='rgba(6,2,3,.16)';x.fillRect(0,0,w,h);x.font=fs+'px "Share Tech Mono",monospace';
+let last=0,scr=0;addEventListener('scroll',()=>scr=performance.now(),{passive:true});
+function d(t){requestAnimationFrame(d);if(t-last<55||document.hidden||t-scr<180)return;last=t;x.fillStyle='rgba(6,2,3,.16)';x.fillRect(0,0,w,h);x.font=fs+'px "Share Tech Mono",monospace';
 for(let i=0;i<cols;i++){const y=drops[i]*fs;x.fillStyle=Math.random()<.06?'#ffc83d':(Math.random()<.5?'#ff1f3d':'#7a0012');x.fillText(ch[Math.random()*ch.length|0],i*fs,y);if(y>h&&Math.random()>.975)drops[i]=0;drops[i]++}}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(d)})();
 /* terminal typing */
@@ -340,7 +342,9 @@ function type(){const full=L[i],p=plain(full);let k=0;const t=setInterval(()=>{k
 /* ticker */
 (function(){const s=['LIVE SIGNAL','URDU VOICE','ANTI-COPY','ZERO LAG','OFFICIAL APK','FREE DOWNLOAD','SECURE VAULT'];const h=s.map(t=>'<span>'+t+'</span><i>✦</i>').join('');document.getElementById('tk').innerHTML=h+h})();
 /* reveal on scroll */
-(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})})();
+(function(){const els=[...document.querySelectorAll('.rv')],show=e=>e.classList.add('in');if(!('IntersectionObserver' in window)){els.forEach(show);return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px 35% 0px',threshold:0});
+els.forEach((el,i)=>{if(el.closest('.hero')){show(el);return}el.style.transitionDelay=(i%3)*60+'ms';io.observe(el)});setTimeout(()=>els.forEach(show),3000)})();
 /* feature card spotlight */
 document.querySelectorAll('.fc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 /* sticky bar */
